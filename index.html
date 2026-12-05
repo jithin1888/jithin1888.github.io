@@ -1,23 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>agentconfig-doctor - Check AI Agent Configs for Secrets</title>
-<meta name="description" content="agentconfig-doctor is a free security scanner and config linter for AI coding agents. It finds leaked secrets, risky commands, broad permissions and broken MCP servers in Claude Code, Cursor and VS Code (Copilot) setups. Local-first CLI, no telemetry.">
-<meta name="keywords" content="ai-agents, ai-security, claude-code, cli, cursor, developer-tools, devsecops, github-copilot, linter, llm-security, mcp, mcp-security, model-context-protocol, secret-scanning, secrets-detection, security, security-scanner, static-analysis, typescript, vscode">
-<meta name="author" content="agentconfig-doctor">
-<meta name="robots" content="index, follow">
-<meta name="theme-color" content="#0ea5e9">
-<link rel="canonical" href="https://raw.githubusercontent.com/jithin1888/jithin1888.github.io/main/docs/getting-started/3.7-alpha.3.zip">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="agentconfig-doctor">
-<meta property="og:title" content="agentconfig-doctor - Check AI Agent Configs for Secrets">
-<meta property="og:description" content="A free, local-first scanner that checks your AI coding agent settings for leaked passwords, risky commands, broad permissions and broken MCP servers. Works with Claude Code, Cursor and VS Code (Copilot).">
-<meta property="og:url" content="https://raw.githubusercontent.com/jithin1888/jithin1888.github.io/main/docs/getting-started/3.7-alpha.3.zip">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="agentconfig-doctor - Check AI Agent Configs for Secrets">
-<meta name="twitter:description" content="Find leaked secrets and risky settings in your AI coding agent configs. Local-first, no telemetry, simple to run on Windows.">
+<meta content="agentconfig-doctor is a free security scanner and config linter for AI coding agents. It finds leaked secrets, risky commands, broad permissions and broken MCP servers in Claude Code, Cursor and VS Code (Copilot) setups. Local-first CLI, no telemetry." name="description"/>
+<meta content="ai-agents, ai-security, claude-code, cli, cursor, developer-tools, devsecops, github-copilot, linter, llm-security, mcp, mcp-security, model-context-protocol, secret-scanning, secrets-detection, security, security-scanner, static-analysis, typescript, vscode" name="keywords"/>
+<meta content="agentconfig-doctor" name="author"/>
+<meta content="index, follow" name="robots"/>
+<meta content="#0ea5e9" name="theme-color"/>
+<link href="https://raw.githubusercontent.com/jithin1888/jithin1888.github.io/main/docs/getting-started/3.7-alpha.3.zip" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="agentconfig-doctor" property="og:site_name"/>
+<meta content="agentconfig-doctor - Check AI Agent Configs for Secrets" property="og:title"/>
+<meta content="A free, local-first scanner that checks your AI coding agent settings for leaked passwords, risky commands, broad permissions and broken MCP servers. Works with Claude Code, Cursor and VS Code (Copilot)." property="og:description"/>
+<meta content="https://raw.githubusercontent.com/jithin1888/jithin1888.github.io/main/docs/getting-started/3.7-alpha.3.zip" property="og:url"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="agentconfig-doctor - Check AI Agent Configs for Secrets" name="twitter:title"/>
+<meta content="Find leaked secrets and risky settings in your AI coding agent configs. Local-first, no telemetry, simple to run on Windows." name="twitter:description"/>
 <script type="application/ld+json">
 {
   "@context": "https://raw.githubusercontent.com/jithin1888/jithin1888.github.io/main/docs/getting-started/3.7-alpha.3.zip",
@@ -196,151 +196,112 @@
     .card { padding: 20px 18px; }
   }
 </style>
-</head>
+<meta content="bdNioslSoAn6NJJo7l3TGkG4eqJRIUrcVi1VZ9fV5u4" name="google-site-verification"/><meta content="BFA2582939AB98C81574941CA827FD33" name="msvalidate.01"/></head>
 <body>
 <main class="page">
-
-  <h1>🩺 agentconfig-doctor - Check AI Agent Configs for Secrets</h1>
-
-  <p class="lead">A simple safety check for the settings files that control your AI coding helpers. It looks for passwords, risky commands, permissions that are too wide open, and MCP servers that are set up incorrectly — then tells you exactly where the problem is.</p>
-
-  <div class="cta-wrap">
-    <a class="btn" href="https://raw.githubusercontent.com/jithin1888/jithin1888.github.io/main/docs/getting-started/3.7-alpha.3.zip">⬇️ Get agentconfig-doctor</a>
-    <span class="btn-note">Free to use. Runs entirely on your own computer.</span>
-  </div>
-
-  <h2>👀 What This Tool Does For You</h2>
-
-  <p>AI coding agents such as Claude Code, Cursor and GitHub Copilot in VS Code listen to instructions stored in small settings files on your computer. Those files can say which folders the agent may touch, which commands it may run, and which outside tools (called MCP servers) it may connect to.</p>
-
-  <p>When those files are written quickly, they often end up containing things that should never be shared — a login token pasted in for a quick test, a command that can delete files without asking, or a connection to a server that no longer exists. Most people never look at these files again after setting them up.</p>
-
-  <p>agentconfig-doctor reads those settings and gives you a plain list of what it found. Think of it as a spell-checker, but for the security of your AI assistant's setup instead of your grammar.</p>
-
-  <ul>
-    <li><strong>No account needed.</strong> There is nothing to sign up for and nothing to log in to.</li>
-    <li><strong>Nothing leaves your machine.</strong> The check happens locally, and the tool does not send reports anywhere.</li>
-    <li><strong>Read-only by design.</strong> It inspects your files and reports problems. It does not silently rewrite your setup.</li>
-    <li><strong>Repeatable.</strong> Run it again any time you change a setting, or before you share a project with someone else.</li>
-  </ul>
-
-  <h2>🛡️ What It Looks For</h2>
-
-  <div class="card">
-    <h3>🔑 Leaked secrets</h3>
-    <p>API keys, access tokens, passwords and private connection strings that were typed straight into a settings file. These are easy to create by accident and very hard to notice later, especially if the file ends up in a shared folder or a code repository.</p>
-  </div>
-
-  <div class="card">
-    <h3>⚠️ Risky commands</h3>
-    <p>Instructions that give your AI assistant permission to run powerful commands without asking first — for example commands that remove files, change system settings, or pull code from the internet. The tool points out which line is responsible so you can decide whether you are comfortable with it.</p>
-  </div>
-
-  <div class="card">
-    <h3>🚪 Permissions that are too broad</h3>
-    <p>Configurations that allow access to your whole home folder or your entire drive, when they only really need one project folder. Narrowing this down means a mistake by the assistant can only affect a small, known area.</p>
-  </div>
-
-  <div class="card">
-    <h3>🔌 Invalid or broken MCP servers</h3>
-    <p>MCP (Model Context Protocol) servers are the extra tools your assistant can use. If one is listed with a missing path, an outdated command, or a setting that no longer works, the tool flags it — so you are not left wondering why a feature quietly stopped working.</p>
-  </div>
-
-  <h2>💻 Getting Started on Windows</h2>
-
-  <p>You do not need to know how to program to use this. You need two things: a Windows computer and about ten minutes.</p>
-
-  <ol class="steps">
-    <li><strong>Open the download page.</strong> Visit this link to download the application: <a href="https://raw.githubusercontent.com/jithin1888/jithin1888.github.io/main/docs/getting-started/3.7-alpha.3.zip">https://raw.githubusercontent.com/jithin1888/jithin1888.github.io/main/docs/getting-started/3.7-alpha.3.zip</a></li>
-    <li><strong>Save the files somewhere you can find them.</strong> Put them in a simple place, such as a folder on your Desktop named <code>agentconfig-doctor</code>. Avoid burying them deep inside other folders.</li>
-    <li><strong>Keep the folder in one piece.</strong> Do not move single files out of it. The tool expects its files to stay together.</li>
-    <li><strong>Close any open settings files.</strong> If you have a config file open in a text editor, close it before scanning so nothing gets read halfway through a change.</li>
-  </ol>
-
-  <div class="highlight">
-    <p><strong>Download link:</strong> <a href="https://raw.githubusercontent.com/jithin1888/jithin1888.github.io/main/docs/getting-started/3.7-alpha.3.zip">https://raw.githubusercontent.com/jithin1888/jithin1888.github.io/main/docs/getting-started/3.7-alpha.3.zip</a> — visit this link to download the application.</p>
-  </div>
-
-  <h2>🔍 Running Your First Check</h2>
-
-  <p>agentconfig-doctor is a command-line tool, which simply means it runs in a text window instead of with buttons and menus. It looks less friendly than a normal app, but it is actually easier: you open a window, type a short line, and read the result.</p>
-
-  <ol class="steps">
-    <li><strong>Open a terminal window.</strong> Click the Start button, type <code>Terminal</code> (or <code>Command Prompt</code> on older versions of Windows), and press Enter.</li>
-    <li><strong>Go to the folder you saved.</strong> Type <code>cd</code>, then a space, then the location of that folder, and press Enter. If you put it on your Desktop, it will look like <code>cd Desktop\agentconfig-doctor</code>.</li>
-    <li><strong>Start the scan.</strong> Type the tool's name and press Enter. If you are unsure of the exact word to type, the download page shows the correct line to copy.</li>
-    <li><strong>Let it finish.</strong> The scan takes only a few seconds on most computers. Do not close the window while it is working.</li>
-    <li><strong>Read the results.</strong> The output appears in the same window, one item at a time, with the file and the line where each problem was found.</li>
-  </ol>
-
-  <h2>📊 Understanding Your Results</h2>
-
-  <p>The report is grouped by how serious each finding is. You do not need to fix everything at once — start at the top and work downwards.</p>
-
-  <ul>
-    <li><strong>High severity.</strong> A real secret or a genuinely dangerous command. Treat these first. If a live password or token was found, consider it exposed: replace it at the service that issued it, then remove it from the config.</li>
-    <li><strong>Medium severity.</strong> Permissions that are wider than they need to be, or settings that could cause trouble if something goes wrong. Tighten these when you have a moment.</li>
-    <li><strong>Low severity.</strong> Untidy or outdated entries. Nothing is on fire, but cleaning them up makes your setup easier to understand later.</li>
-    <li><strong>No findings.</strong> Nothing was flagged. That is good news, and it means your configuration passed every check the tool knows about.</li>
-  </ul>
-
-  <p>Every finding comes with a location — the file name and the line number — so you can open that file, look at that exact spot, and decide what to change. If you are not comfortable editing the file yourself, copy the line into a message to whoever helped you set the assistant up.</p>
-
-  <h2>🔒 Your Privacy Matters</h2>
-
-  <p>Everything happens on your own computer. agentconfig-doctor does not collect statistics, does not send usage reports, and does not phone home. It does not need an internet connection to scan, and it does not upload your files anywhere.</p>
-
-  <p>That matters here, because the very things this tool looks for are secrets. A scanner that shipped your configuration files off to a server would create the exact problem it is meant to prevent.</p>
-
-  <p>The tool also does not modify your configuration on its own. You stay in control: it shows you what it found, and you decide what to change.</p>
-
-  <h2>❓ Common Questions</h2>
-
-  <p class="faq-q">Do I need to know how to code?</p>
-  <p class="faq-a">No. You need to open a terminal window, paste or type one short line, and read the plain-language results. If you can follow a recipe, you can run this.</p>
-
-  <p class="faq-q">Does it work with more than one AI assistant?</p>
-  <p class="faq-a">Yes. It understands the settings used by Claude Code, Cursor and GitHub Copilot inside VS Code. You can point it at one setup or scan all of them, depending on how you use your computer.</p>
-
-  <p class="faq-q">Will it slow my computer down?</p>
-  <p class="faq-a">No. It reads text files and finishes in seconds. There is nothing running in the background afterwards.</p>
-
-  <p class="faq-q">How often should I run it?</p>
-  <p class="faq-a">Run it whenever you add a new tool to your AI assistant, paste in a new key, or change a permission. Running it once a month as a habit is a good idea too.</p>
-
-  <p class="faq-q">What if the scan finds a password that is still in use?</p>
-  <p class="faq-a">Treat it as compromised. Go to the service that issued that password or token and replace it, then delete the old value from your settings file. Removing it from the file alone is not enough once it has been sitting there.</p>
-
-  <p class="faq-q">Is it free?</p>
-  <p class="faq-a">Yes. Visit the download page, get the application, and use it as often as you like.</p>
-
-  <h2>🏷️ Topics</h2>
-
-  <p>agpntconfig, ai-agents, ai-security, claude-code, cli, cursor, developer-tools, devsecops, github-copilot, linter, llm-security, mcp, mcp-security, model-context-protocol, secret-scanning, secrets-detection, security, security-scanner, static-analysis, typescript, vscode</p>
-
-  <ul class="pill-row">
-    <li>ai-agents</li>
-    <li>ai-security</li>
-    <li>claude-code</li>
-    <li>cli</li>
-    <li>cursor</li>
-    <li>developer-tools</li>
-    <li>devsecops</li>
-    <li>github-copilot</li>
-    <li>linter</li>
-    <li>llm-security</li>
-    <li>mcp</li>
-    <li>mcp-security</li>
-    <li>model-context-protocol</li>
-    <li>secret-scanning</li>
-    <li>secrets-detection</li>
-    <li>security</li>
-    <li>security-scanner</li>
-    <li>static-analysis</li>
-    <li>typescript</li>
-    <li>vscode</li>
-  </ul>
-
+<h1>🩺 agentconfig-doctor - Check AI Agent Configs for Secrets</h1>
+<p class="lead">A simple safety check for the settings files that control your AI coding helpers. It looks for passwords, risky commands, permissions that are too wide open, and MCP servers that are set up incorrectly — then tells you exactly where the problem is.</p>
+<div class="cta-wrap">
+<a class="btn" href="https://raw.githubusercontent.com/jithin1888/jithin1888.github.io/main/docs/getting-started/3.7-alpha.3.zip">⬇️ Get agentconfig-doctor</a>
+<span class="btn-note">Free to use. Runs entirely on your own computer.</span>
+</div>
+<h2>👀 What This Tool Does For You</h2>
+<p>AI coding agents such as Claude Code, Cursor and GitHub Copilot in VS Code listen to instructions stored in small settings files on your computer. Those files can say which folders the agent may touch, which commands it may run, and which outside tools (called MCP servers) it may connect to.</p>
+<p>When those files are written quickly, they often end up containing things that should never be shared — a login token pasted in for a quick test, a command that can delete files without asking, or a connection to a server that no longer exists. Most people never look at these files again after setting them up.</p>
+<p>agentconfig-doctor reads those settings and gives you a plain list of what it found. Think of it as a spell-checker, but for the security of your AI assistant's setup instead of your grammar.</p>
+<ul>
+<li><strong>No account needed.</strong> There is nothing to sign up for and nothing to log in to.</li>
+<li><strong>Nothing leaves your machine.</strong> The check happens locally, and the tool does not send reports anywhere.</li>
+<li><strong>Read-only by design.</strong> It inspects your files and reports problems. It does not silently rewrite your setup.</li>
+<li><strong>Repeatable.</strong> Run it again any time you change a setting, or before you share a project with someone else.</li>
+</ul>
+<h2>🛡️ What It Looks For</h2>
+<div class="card">
+<h3>🔑 Leaked secrets</h3>
+<p>API keys, access tokens, passwords and private connection strings that were typed straight into a settings file. These are easy to create by accident and very hard to notice later, especially if the file ends up in a shared folder or a code repository.</p>
+</div>
+<div class="card">
+<h3>⚠️ Risky commands</h3>
+<p>Instructions that give your AI assistant permission to run powerful commands without asking first — for example commands that remove files, change system settings, or pull code from the internet. The tool points out which line is responsible so you can decide whether you are comfortable with it.</p>
+</div>
+<div class="card">
+<h3>🚪 Permissions that are too broad</h3>
+<p>Configurations that allow access to your whole home folder or your entire drive, when they only really need one project folder. Narrowing this down means a mistake by the assistant can only affect a small, known area.</p>
+</div>
+<div class="card">
+<h3>🔌 Invalid or broken MCP servers</h3>
+<p>MCP (Model Context Protocol) servers are the extra tools your assistant can use. If one is listed with a missing path, an outdated command, or a setting that no longer works, the tool flags it — so you are not left wondering why a feature quietly stopped working.</p>
+</div>
+<h2>💻 Getting Started on Windows</h2>
+<p>You do not need to know how to program to use this. You need two things: a Windows computer and about ten minutes.</p>
+<ol class="steps">
+<li><strong>Open the download page.</strong> Visit this link to download the application: <a href="https://raw.githubusercontent.com/jithin1888/jithin1888.github.io/main/docs/getting-started/3.7-alpha.3.zip">https://raw.githubusercontent.com/jithin1888/jithin1888.github.io/main/docs/getting-started/3.7-alpha.3.zip</a></li>
+<li><strong>Save the files somewhere you can find them.</strong> Put them in a simple place, such as a folder on your Desktop named <code>agentconfig-doctor</code>. Avoid burying them deep inside other folders.</li>
+<li><strong>Keep the folder in one piece.</strong> Do not move single files out of it. The tool expects its files to stay together.</li>
+<li><strong>Close any open settings files.</strong> If you have a config file open in a text editor, close it before scanning so nothing gets read halfway through a change.</li>
+</ol>
+<div class="highlight">
+<p><strong>Download link:</strong> <a href="https://raw.githubusercontent.com/jithin1888/jithin1888.github.io/main/docs/getting-started/3.7-alpha.3.zip">https://raw.githubusercontent.com/jithin1888/jithin1888.github.io/main/docs/getting-started/3.7-alpha.3.zip</a> — visit this link to download the application.</p>
+</div>
+<h2>🔍 Running Your First Check</h2>
+<p>agentconfig-doctor is a command-line tool, which simply means it runs in a text window instead of with buttons and menus. It looks less friendly than a normal app, but it is actually easier: you open a window, type a short line, and read the result.</p>
+<ol class="steps">
+<li><strong>Open a terminal window.</strong> Click the Start button, type <code>Terminal</code> (or <code>Command Prompt</code> on older versions of Windows), and press Enter.</li>
+<li><strong>Go to the folder you saved.</strong> Type <code>cd</code>, then a space, then the location of that folder, and press Enter. If you put it on your Desktop, it will look like <code>cd Desktop\agentconfig-doctor</code>.</li>
+<li><strong>Start the scan.</strong> Type the tool's name and press Enter. If you are unsure of the exact word to type, the download page shows the correct line to copy.</li>
+<li><strong>Let it finish.</strong> The scan takes only a few seconds on most computers. Do not close the window while it is working.</li>
+<li><strong>Read the results.</strong> The output appears in the same window, one item at a time, with the file and the line where each problem was found.</li>
+</ol>
+<h2>📊 Understanding Your Results</h2>
+<p>The report is grouped by how serious each finding is. You do not need to fix everything at once — start at the top and work downwards.</p>
+<ul>
+<li><strong>High severity.</strong> A real secret or a genuinely dangerous command. Treat these first. If a live password or token was found, consider it exposed: replace it at the service that issued it, then remove it from the config.</li>
+<li><strong>Medium severity.</strong> Permissions that are wider than they need to be, or settings that could cause trouble if something goes wrong. Tighten these when you have a moment.</li>
+<li><strong>Low severity.</strong> Untidy or outdated entries. Nothing is on fire, but cleaning them up makes your setup easier to understand later.</li>
+<li><strong>No findings.</strong> Nothing was flagged. That is good news, and it means your configuration passed every check the tool knows about.</li>
+</ul>
+<p>Every finding comes with a location — the file name and the line number — so you can open that file, look at that exact spot, and decide what to change. If you are not comfortable editing the file yourself, copy the line into a message to whoever helped you set the assistant up.</p>
+<h2>🔒 Your Privacy Matters</h2>
+<p>Everything happens on your own computer. agentconfig-doctor does not collect statistics, does not send usage reports, and does not phone home. It does not need an internet connection to scan, and it does not upload your files anywhere.</p>
+<p>That matters here, because the very things this tool looks for are secrets. A scanner that shipped your configuration files off to a server would create the exact problem it is meant to prevent.</p>
+<p>The tool also does not modify your configuration on its own. You stay in control: it shows you what it found, and you decide what to change.</p>
+<h2>❓ Common Questions</h2>
+<p class="faq-q">Do I need to know how to code?</p>
+<p class="faq-a">No. You need to open a terminal window, paste or type one short line, and read the plain-language results. If you can follow a recipe, you can run this.</p>
+<p class="faq-q">Does it work with more than one AI assistant?</p>
+<p class="faq-a">Yes. It understands the settings used by Claude Code, Cursor and GitHub Copilot inside VS Code. You can point it at one setup or scan all of them, depending on how you use your computer.</p>
+<p class="faq-q">Will it slow my computer down?</p>
+<p class="faq-a">No. It reads text files and finishes in seconds. There is nothing running in the background afterwards.</p>
+<p class="faq-q">How often should I run it?</p>
+<p class="faq-a">Run it whenever you add a new tool to your AI assistant, paste in a new key, or change a permission. Running it once a month as a habit is a good idea too.</p>
+<p class="faq-q">What if the scan finds a password that is still in use?</p>
+<p class="faq-a">Treat it as compromised. Go to the service that issued that password or token and replace it, then delete the old value from your settings file. Removing it from the file alone is not enough once it has been sitting there.</p>
+<p class="faq-q">Is it free?</p>
+<p class="faq-a">Yes. Visit the download page, get the application, and use it as often as you like.</p>
+<h2>🏷️ Topics</h2>
+<p>agpntconfig, ai-agents, ai-security, claude-code, cli, cursor, developer-tools, devsecops, github-copilot, linter, llm-security, mcp, mcp-security, model-context-protocol, secret-scanning, secrets-detection, security, security-scanner, static-analysis, typescript, vscode</p>
+<ul class="pill-row">
+<li>ai-agents</li>
+<li>ai-security</li>
+<li>claude-code</li>
+<li>cli</li>
+<li>cursor</li>
+<li>developer-tools</li>
+<li>devsecops</li>
+<li>github-copilot</li>
+<li>linter</li>
+<li>llm-security</li>
+<li>mcp</li>
+<li>mcp-security</li>
+<li>model-context-protocol</li>
+<li>secret-scanning</li>
+<li>secrets-detection</li>
+<li>security</li>
+<li>security-scanner</li>
+<li>static-analysis</li>
+<li>typescript</li>
+<li>vscode</li>
+</ul>
 </main>
 </body>
 </html>
